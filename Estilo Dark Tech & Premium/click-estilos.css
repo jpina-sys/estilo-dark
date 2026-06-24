@@ -1,0 +1,435 @@
+/* ==========================================================================
+   1. NÚCLEO Y CONFIGURACIÓN GLOBAL
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #f8fafc;
+    background-color: #090d16;
+    overflow-x: hidden;
+}
+
+/* NAVBAR COMÚN TRANSPARENTE / GLASS */
+.header-global {
+    background-color: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 10px 0;
+}
+
+.contenedor-nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: #ffffff;
+}
+
+.logo-brand {
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ff6a00;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #94a3b8;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+nav ul li a:hover, nav ul li a.enlace-activo {
+    color: #ffffff;
+    background-color: rgba(255, 106, 0, 0.2);
+    box-shadow: inset 0 0 10px rgba(255, 106, 0, 0.3);
+}
+
+/* ==========================================================================
+   2. PANTALLA 1: ESTILO DARK PREMIUM & NEÓN (index.html)
+   ========================================================================== */
+.pantalla-uno-dark {
+    background-image: linear-gradient(135deg, rgba(9, 13, 22, 0.9) 0%, rgba(0, 86, 179, 0.4) 50%, rgba(255, 106, 0, 0.35) 100%), url('imagenes/1.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+}
+
+.hero-screen-one {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.tarjeta-glass-tech {
+    background: rgba(15, 23, 42, 0.7);
+    border: 2px solid rgba(0, 191, 255, 0.3);
+    padding: 50px 40px;
+    border-radius: 24px;
+    max-width: 700px;
+    text-align: center;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 86, 179, 0.25);
+    animation: fadeUpIn 0.8s ease-out;
+}
+
+.badge-tech {
+    display: inline-block;
+    background: rgba(0, 191, 255, 0.15);
+    color: #00bfff;
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border: 1px solid rgba(0, 191, 255, 0.3);
+    margin-bottom: 20px;
+}
+
+.tarjeta-glass-tech h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1.2;
+    margin: 0 0 20px 0;
+    background: linear-gradient(to right, #ffffff, #00bfff, #ff6a00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.tarjeta-glass-tech p {
+    color: #cbd5e1;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin: 0 0 35px 0;
+}
+
+.grupo-botones {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* BOTONES CON MOVIMIENTO DE FLOTACIÓN CONTINUA */
+.btn-neon-naranja {
+    display: inline-block;
+    padding: 16px 38px;
+    background: linear-gradient(135deg, #ff6a00 0%, #ff3c00 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 50px;
+    box-shadow: 0 8px 25px rgba(255, 106, 0, 0.4);
+    animation: flotarBotonUno 3s ease-in-out infinite alternate;
+}
+
+.btn-neon-naranja:hover {
+    box-shadow: 0 0 35px #ff6a00, 0 0 15px #00bfff;
+    transform: scale(1.05);
+}
+
+.btn-outline-glow {
+    display: inline-block;
+    padding: 16px 38px;
+    background: transparent;
+    color: #ffffff;
+    border: 2px solid #00bfff;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 50px;
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.1);
+    animation: flotarBotonUno 3s ease-in-out infinite alternate-reverse;
+}
+
+.btn-outline-glow:hover {
+    background: rgba(0, 191, 255, 0.1);
+    box-shadow: 0 0 25px rgba(0, 191, 255, 0.4);
+}
+
+/* ==========================================================================
+   3. PANTALLA 2: MULTICOLOR TECH MATRIX (servicios.html)
+   ========================================================================== */
+.pantalla-dos-servicios {
+    background: radial-gradient(circle at top left, #1e1b4b, #090d16 70%);
+    padding-top: 100px;
+}
+
+.seccion-servicios-grid {
+    max-width: 1200px;
+    margin: 40px auto 100px auto;
+    padding: 0 20px;
+}
+
+.encabezado-servicios h2 {
+    text-align: center;
+    font-size: 2.6rem;
+    font-weight: 800;
+    background: linear-gradient(to right, #ffffff, #a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+.encabezado-servicios p {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 50px;
+    font-size: 1.1rem;
+}
+
+.grid-servicios-innovadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+/* TARJETAS INTERACTIVAS MULTICOLORES */
+.card-servicio-animada {
+    background: rgba(30, 41, 59, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 40px 25px;
+    text-align: center;
+    position: relative;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.card-servicio-animada:hover {
+    transform: translateY(-12px);
+    background: rgba(30, 41, 59, 0.75);
+}
+
+/* Variaciones Vivas de Color de Borde en Hover */
+.cs-azul:hover { border-color: #00bfff; box-shadow: 0 15px 35px rgba(0, 191, 255, 0.2); }
+.cs-naranja:hover { border-color: #ff6a00; box-shadow: 0 15px 35px rgba(255, 106, 0, 0.2); }
+.cs-morado:hover { border-color: #a855f7; box-shadow: 0 15px 35px rgba(168, 85, 247, 0.2); }
+.cs-verde:hover { border-color: #10b981; box-shadow: 0 15px 35px rgba(16, 185, 129, 0.2); }
+
+.icon-wrapper {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px auto;
+    background: rgba(15, 23, 42, 0.8);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    color: #ffffff;
+    transition: transform 0.5s ease;
+}
+
+/* Colores de Iconos Temáticos */
+.cs-azul .icon-wrapper { color: #00bfff; border: 2px solid #00bfff; }
+.cs-naranja .icon-wrapper { color: #ff6a00; border: 2px solid #ff6a00; }
+.cs-morado .icon-wrapper { color: #a855f7; border: 2px solid #a855f7; }
+.cs-verde .icon-wrapper { color: #10b981; border: 2px solid #10b981; }
+
+.card-servicio-animada:hover .icon-wrapper {
+    transform: rotate(360deg) scale(1.1); /* Efecto giro total */
+}
+
+.card-servicio-animada h3 {
+    margin: 15px 0 10px 0;
+    font-size: 1.3rem;
+}
+
+.card-servicio-animada p {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.indicator-arrow {
+    font-size: 1.1rem;
+    color: #475569;
+    transition: transform 0.3s ease, color 0.3s ease;
+    display: inline-block;
+    margin-top: 15px;
+}
+
+.card-servicio-animada:hover .indicator-arrow {
+    color: #ffffff;
+    transform: translateX(6px);
+}
+
+.flat-badge-live {
+    background-color: #10b981;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 12px;
+    display: inline-block;
+    margin-top: 15px;
+}
+
+/* ==========================================================================
+   4. PANTALLA 3: CORPORATIVO VIVO & FUTURISTA (beneficios.html)
+   ========================================================================== */
+.pantalla-tres-beneficios {
+    background: linear-gradient(180deg, #0f172a 0%, #05070c 100%);
+    padding-top: 110px;
+}
+
+.contenedor-beneficios-split {
+    max-width: 1200px;
+    margin: 20px auto 120px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .contenedor-beneficios-split { grid-template-columns: 1fr; }
+}
+
+.bloque-beneficios h2, .bloque-clientes h3 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 35px;
+}
+
+.item-beneficio-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    background: rgba(30, 41, 59, 0.3);
+    padding: 20px;
+    border-radius: 16px;
+    border-left: 4px solid #10b981;
+    transition: transform 0.3s ease;
+}
+
+.item-beneficio-row:hover {
+    transform: scale(1.03);
+    background: rgba(30, 41, 59, 0.5);
+}
+
+.check-glow {
+    width: 50px;
+    height: 50px;
+    background: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.item-beneficio-row h4 {
+    margin: 0 0 5px 0;
+    font-size: 1.2rem;
+    color: #ffffff;
+}
+
+.item-beneficio-row p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
+
+/* ÁREA DE CLIENTES POTENCIALES */
+.tags-clientes-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.tag-cliente {
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #cbd5e1;
+}
+
+/* Animación constante para las etiquetas */
+.animated-tag {
+    animation: flotarEfectoContinuo 4s ease-in-out infinite alternate;
+}
+.tags-clientes-container .tag-cliente:nth-child(even) {
+    animation-delay: 1.5s;
+    border-color: rgba(168, 85, 247, 0.4);
+}
+
+.caja-conclusion {
+    background: linear-gradient(135deg, rgba(255, 106, 0, 0.1), rgba(0, 86, 179, 0.15));
+    border: 1px solid rgba(255, 106, 0, 0.2);
+    padding: 25px;
+    border-radius: 16px;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   5. KEYFRAMES & PIE DE PÁGINA GLOBAL
+   ========================================================================== */
+@keyframes flotarBotonUno {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+}
+
+@keyframes flotarEfectoContinuo {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-6px); }
+}
+
+@keyframes fadeUpIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.footer-global {
+    background-color: #05070c;
+    color: #475569;
+    text-align: center;
+    padding: 25px 0;
+    width: 100%;
+    border-top: 1px solid #1e293b;
+    font-size: 0.9rem;
+}
